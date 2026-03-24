@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Eszter Molnár | Sports Coach Budapest</title>
+  <meta name="description" content="Eszter Molnár is a professional sports coach based in Budapest with over 8 years of experience in group training, performance coaching, and youth sports development." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://eszter-molnar.hu/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://eszter-molnar.hu/" />
+  <meta property="og:title"       content="Eszter Molnár | Sports Coach Budapest" />
+  <meta property="og:description" content="Professional sports coaching for athletes and clubs in Budapest. Group Training, Performance Coaching, Youth Development." />
+  <meta property="og:image"       content="https://eszter-molnar.hu/og-image.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Eszter Molnár | Sports Coach Budapest" />
+  <meta name="twitter:description" content="Professional sports coaching for athletes and clubs in Budapest." />
+
+  <!-- Google Analytics (disabled — replace G-XXXXXXXXXX with your Measurement ID to activate) -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <style>
+    /* ══════════════════════════════
+       RESET & CUSTOM PROPERTIES
+    ══════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* palette */
+      --dark:          #0f1720;
+      --dark-2:        #182130;
+      --charcoal:      #1f2d3d;
+      --text:          #2c3e50;
+      --muted:         #64788c;
+      --muted-light:   #95acbe;
+      --bg:            #ffffff;
+      --bg-warm:       #faf8f5;
+      --bg-card:       #f5f2ee;
+      --border:        #e6dfd6;
+      --border-warm:   #d9cfc5;
+      --accent:        #c84b0f;          /* deep burnt orange */
+      --accent-mid:    #e05a1a;
+      --accent-light:  #f06b28;
+      --accent-glow:   rgba(200, 75, 15, 0.18);
+      --accent-warm:   #f5a663;          /* golden highlight */
+      --white:         #ffffff;
+
+      /* type */
+      --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+
+      /* layout */
+      --max-w:    1140px;
+      --header-h: 72px;
+      --radius:   8px;
+      --radius-lg:14px;
+
+      /* motion */
+      --ease:     cubic-bezier(0.22, 1, 0.36, 1);
+      --t-fast:   0.2s;
+      --t-med:    0.35s;
+      --t-slow:   0.55s;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a  { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 92%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* ══════════════════════════════
+       SCROLL REVEAL ANIMATIONS
+    ══════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left  { transform: translateX(-36px); }
+    .reveal-left.visible  { transform: translateX(0); }
+    .reveal-right { transform: translateX(36px); }
+    .reveal-right.visible { transform: translateX(0); }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ══════════════════════════════
+       HEADER
+    ══════════════════════════════ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--t-med);
+    }
+
+    header.scrolled {
+      box-shadow: 0 2px 24px rgba(0,0,0,0.10);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .logo {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .logo .sep { color: var(--accent); margin: 0 0.3em; }
+
+    .desktop-nav ul {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .desktop-nav a {
+      display: inline-block;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      border-radius: var(--radius);
+      transition: color var(--t-fast), background var(--t-fast);
+    }
+    .desktop-nav a:hover { color: var(--accent); background: var(--bg-card); }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--white) !important;
+      padding: 0.5rem 1.1rem !important;
+      border-radius: var(--radius) !important;
+      transition: background var(--t-fast), transform var(--t-fast) !important;
+    }
+    .nav-cta:hover {
+      background: var(--accent-mid) !important;
+      transform: translateY(-1px) !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: var(--radius);
+      transition: background var(--t-fast);
+    }
+    .hamburger:hover { background: var(--bg-card); }
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: transform var(--t-med) var(--ease), opacity var(--t-fast), width var(--t-med);
+    }
+    .hamburger span:nth-child(1) { width: 24px; }
+    .hamburger span:nth-child(2) { width: 18px; }
+    .hamburger span:nth-child(3) { width: 24px; }
+    .hamburger.open span:nth-child(1) { width: 24px; transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { width: 24px; transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mobile-nav {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      width: 100%;
+      max-height: 0;
+      overflow: hidden;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      z-index: 999;
+      transition: max-height 0.4s var(--ease), box-shadow var(--t-med);
+    }
+    .mobile-nav.open {
+      max-height: 400px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+    }
+    .mobile-nav ul {
+      padding: 1rem 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .mobile-nav a {
+      display: block;
+      padding: 0.85rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      transition: color var(--t-fast), background var(--t-fast);
+    }
+    .mobile-nav a:hover { color: var(--accent); background: var(--bg-warm); }
+    .mobile-nav .mobile-cta {
+      margin: 0.5rem 1.5rem 0;
+      display: block;
+      text-align: center;
+      padding: 0.85rem 1rem;
+      background: var(--accent);
+      color: var(--white) !important;
+      border-radius: var(--radius);
+    }
+
+    /* ══════════════════════════════
+       SHARED SECTION STYLES
+    ══════════════════════════════ */
+    section { padding: 6rem 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-top: 0.8rem;
+      line-height: 1.75;
+    }
+
+    .section-header-centered {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-header-centered .eyebrow { justify-content: center; }
+    .section-header-centered .section-sub { margin: 0.8rem auto 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast), color var(--t-fast);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--accent-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(200, 75, 15, 0.38);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+      transform: translateY(-2px);
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 92vh;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 6rem;
+      overflow: hidden;
+    }
+
+    /* Subtle dot-grid texture */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    /* Warm glow blob */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(200, 75, 15, 0.22) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem 0.35rem 0.5rem;
+      background: rgba(200, 75, 15, 0.18);
+      border: 1px solid rgba(200, 75, 15, 0.35);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 1.75rem;
+    }
+    .hero-tag .dot {
+      width: 7px; height: 7px;
+      background: var(--accent-light);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-h1 .accent-word {
+      color: var(--accent-light);
+      position: relative;
+    }
+
+    /* Underline decoration on accent word */
+    .hero-h1 .accent-word::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+    }
+
+    .hero-p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin-bottom: 2rem;
+    }
+
+    .hero-credentials {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cred-item { display: flex; flex-direction: column; }
+    .cred-number {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .cred-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Hero aside card */
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 1.75rem;
+    }
+
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.1rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+    }
+    .spec-item:hover {
+      background: rgba(200, 75, 15, 0.15);
+      border-color: rgba(200, 75, 15, 0.3);
+      transform: translateX(4px);
+    }
+
+    .spec-icon {
+      width: 36px; height: 36px;
+      background: rgba(200, 75, 15, 0.25);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .spec-icon svg {
+      width: 18px; height: 18px;
+      stroke: var(--accent-light);
+      fill: none; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .spec-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .spec-text span {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ══════════════════════════════
+       SERVICES
+    ══════════════════════════════ */
+    #services { background: var(--bg-warm); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--t-med) var(--ease), box-shadow var(--t-med), border-color var(--t-med);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--t-med) var(--ease);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.1);
+      border-color: var(--border-warm);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .service-icon-wrap {
+      width: 54px; height: 54px;
+      background: linear-gradient(135deg, rgba(200, 75, 15, 0.12), rgba(245, 166, 99, 0.08));
+      border: 1px solid rgba(200, 75, 15, 0.2);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+      transition: background var(--t-med), transform var(--t-med);
+    }
+    .service-card:hover .service-icon-wrap {
+      background: linear-gradient(135deg, rgba(200, 75, 15, 0.22), rgba(245, 166, 99, 0.15));
+      transform: scale(1.08);
+    }
+
+    .service-icon-wrap svg {
+      width: 24px; height: 24px;
+      stroke: var(--accent);
+      fill: none; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .service-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: gap var(--t-fast);
+    }
+    .service-link:hover { gap: 0.7rem; }
+    .service-link svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none; stroke-width: 2.5;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ══════════════════════════════
+       ABOUT
+    ══════════════════════════════ */
+    #about { background: var(--bg); }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-left { position: sticky; top: calc(var(--header-h) + 2rem); }
+
+    .about-portrait-box {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(145deg, var(--dark-2) 0%, var(--dark) 100%);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+    }
+
+    /* Decorative pattern inside portrait box */
+    .about-portrait-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 70%, rgba(200, 75, 15, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(245, 166, 99, 0.2) 0%, transparent 45%);
+    }
+
+    .about-portrait-box::after {
+      content: 'E M';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.08);
+      letter-spacing: 0.1em;
+    }
+
+    .about-badge-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+    .badge svg {
+      width: 13px; height: 13px;
+      stroke: var(--accent); fill: none;
+      stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .about-content .eyebrow { margin-bottom: 0.75rem; }
+
+    .about-content p {
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .qual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .qual-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.85rem;
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.83rem;
+      color: var(--charcoal);
+      line-height: 1.5;
+      transition: border-color var(--t-fast);
+    }
+    .qual-item:hover { border-color: var(--accent); }
+    .qual-item::before {
+      content: '';
+      display: block;
+      width: 6px; height: 6px; min-width: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-top: 0.45em;
+    }
+
+    /* ══════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════ */
+    #testimonials {
+      background: var(--dark);
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #testimonials::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    #testimonials .section-title { color: var(--white); }
+    #testimonials .section-sub   { color: rgba(255,255,255,0.45); }
+    #testimonials .eyebrow       { color: var(--accent-warm); }
+    #testimonials .eyebrow::before { background: var(--accent-warm); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    .testi-card {
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      position: relative;
+      transition: background var(--t-med), border-color var(--t-med), transform var(--t-med);
+    }
+
+    .testi-card:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(200, 75, 15, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .quote-mark {
+      position: absolute;
+      top: 1.75rem; right: 2rem;
+      font-size: 6rem;
+      line-height: 1;
+      color: rgba(200, 75, 15, 0.2);
+      font-family: Georgia, serif;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .testi-body {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .testi-avatar {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .testi-role {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.1rem;
+    }
+
+    .testi-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1.25rem;
+    }
+    .testi-stars svg {
+      width: 16px; height: 16px;
+      fill: var(--accent-warm);
+      stroke: none;
+    }
+
+    /* ══════════════════════════════
+       CONTACT
+    ══════════════════════════════ */
+    #contact { background: var(--bg-warm); }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info-col .section-sub { max-width: 100%; }
+
+    .contact-details {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color var(--t-fast), box-shadow var(--t-fast);
+    }
+    .contact-detail:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(200, 75, 15, 0.1);
+    }
+
+    .detail-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-mid));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .detail-icon svg {
+      width: 18px; height: 18px;
+      stroke: var(--white); fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .detail-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+    .detail-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .detail-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Contact form */
+    .contact-form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem 2.5rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+    }
+
+    .form-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+    .form-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.1rem; }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+    .form-group label .req { color: var(--accent); }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color var(--t-fast), box-shadow var(--t-fast);
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 75, 15, 0.12);
+    }
+    .form-group input.error,
+    .form-group select.error,
+    .form-group textarea.error {
+      border-color: #e53e3e;
+      box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: #e53e3e;
+      display: none;
+    }
+    .field-error.visible { display: block; }
+
+    .form-submit {
+      width: 100%;
+      padding: 0.95rem;
+      margin-top: 0.5rem;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+    }
+    .form-submit:hover {
+      background: var(--accent-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200, 75, 15, 0.35);
+    }
+
+    .form-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 1rem;
+      gap: 1rem;
+    }
+    .form-success.visible { display: flex; }
+    .success-icon {
+      width: 60px; height: 60px;
+      background: rgba(200, 75, 15, 0.12);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .success-icon svg {
+      width: 28px; height: 28px;
+      stroke: var(--accent); fill: none;
+      stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .success-title { font-size: 1.1rem; font-weight: 800; color: var(--dark); }
+    .success-sub   { font-size: 0.9rem; color: var(--muted); }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.45);
+      padding: 3rem 0 2.5rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand .footer-logo {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand .footer-logo span { color: var(--accent-light); }
+    .footer-brand p {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.38);
+      max-width: 240px;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .footer-links-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 0.4rem;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      transition: color var(--t-fast);
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .social-link {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+    }
+    .social-link:hover {
+      background: rgba(200, 75, 15, 0.25);
+      border-color: rgba(200, 75, 15, 0.4);
+      transform: translateY(-2px);
+    }
+    .social-link svg {
+      width: 18px; height: 18px;
+      stroke: rgba(255,255,255,0.7); fill: none;
+      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 0.8rem; }
+    .footer-bottom a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      transition: color var(--t-fast);
+    }
+    .footer-bottom a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 960px) {
+      .hero-inner          { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-card           { max-width: 480px; }
+      .services-grid       { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+      .about-inner         { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-left          { position: static; }
+      .about-portrait-box  { aspect-ratio: 16/7; }
+      .testimonials-grid   { grid-template-columns: 1fr; }
+      .contact-inner       { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 640px) {
+      .desktop-nav { display: none; }
+      .hamburger   { display: flex; }
+      #hero        { padding: 5rem 0 4rem; min-height: auto; }
+      section      { padding: 4rem 0; }
+      .hero-credentials { gap: 1.5rem; }
+      .hero-actions .btn { padding: 0.8rem 1.5rem; }
+      .form-row    { grid-template-columns: 1fr; }
+      .qual-grid   { grid-template-columns: 1fr; }
+      .footer-top  { flex-direction: column; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header id="site-header">
+    <div class="container header-inner">
+      <div class="logo">Eszter Molnár<span class="sep">|</span>Sports Coach</div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="#services"      class="mobile-link">Services</a></li>
+      <li><a href="#about"         class="mobile-link">About</a></li>
+      <li><a href="#testimonials"  class="mobile-link">Testimonials</a></li>
+      <li><a href="#contact"       class="mobile-link mobile-cta">Get in Touch</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ══ HERO ══ -->
+    <section id="hero">
+      <div class="container">
+        <div class="hero-inner">
+
+          <div class="hero-text">
+            <div class="hero-tag reveal">
+              <span class="dot"></span>
+              Certified Sports Coach · Budapest
+            </div>
+            <h1 class="hero-h1 reveal delay-1">
+              Elevating <span class="accent-word">Athletic</span><br>
+              Performance<br>Through Expertise
+            </h1>
+            <p class="hero-p reveal delay-2">
+              Eszter Molnár works with athletes, professionals, and sports clubs across Budapest to develop structured, evidence-driven coaching programmes — designed for measurable, sustainable results.
+            </p>
+            <div class="hero-actions reveal delay-3">
+              <a href="#contact" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Book a Consultation
+              </a>
+              <a href="#services" class="btn btn-ghost">View Services</a>
+            </div>
+            <div class="hero-divider reveal delay-4"></div>
+            <div class="hero-credentials reveal delay-4">
+              <div class="cred-item">
+                <span class="cred-number">8+</span>
+                <span class="cred-label">Years Coaching</span>
+              </div>
+              <div class="cred-item">
+                <span class="cred-number">300+</span>
+                <span class="cred-label">Athletes Trained</span>
+              </div>
+              <div class="cred-item">
+                <span class="cred-number">12</span>
+                <span class="cred-label">Club Partnerships</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card reveal delay-2">
+            <p class="hero-card-title">Coaching Specialisations</p>
+            <div class="spec-list">
+              <div class="spec-item">
+                <div class="spec-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="spec-text">
+                  <strong>Group Training</strong>
+                  <span>Team dynamics & collective performance</span>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <div class="spec-text">
+                  <strong>Performance Coaching</strong>
+                  <span>Goal-led, data-informed training</span>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <div class="spec-text">
+                  <strong>Youth Development</strong>
+                  <span>Long-term athlete formation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SERVICES ══ -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header-centered">
+          <span class="eyebrow reveal">What I Offer</span>
+          <h2 class="section-title reveal delay-1">Coaching Programmes</h2>
+          <p class="section-sub reveal delay-2">Each programme is individually tailored, structured around clear objectives, and continuously evaluated to ensure consistent progress.</p>
+        </div>
+        <div class="services-grid">
+
+          <div class="service-card reveal delay-1">
+            <p class="service-num">01</p>
+            <div class="service-icon-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Group Training</h3>
+            <p>Structured team training sessions designed to build collective strength, coordination, and tactical cohesion. Suitable for sports clubs, amateur teams, and organised athlete groups seeking a disciplined, professionally led environment.</p>
+            <a href="#contact" class="service-link">
+              Enquire <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+          <div class="service-card reveal delay-2">
+            <p class="service-num">02</p>
+            <div class="service-icon-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Performance Coaching</h3>
+            <p>A rigorous, data-informed programme for competitive athletes aiming to exceed their current capabilities. Training plans are built around individual assessment, periodisation principles, and continuous performance monitoring.</p>
+            <a href="#contact" class="service-link">
+              Enquire <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+          <div class="service-card reveal delay-3">
+            <p class="service-num">03</p>
+            <div class="service-icon-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <h3>Youth Sports Development</h3>
+            <p>A long-term athlete development programme for young sportspeople aged 10–18. Emphasis is placed on fundamental movement skills, sport-specific technique, and instilling the discipline and commitment required for sustained athletic growth.</p>
+            <a href="#contact" class="service-link">
+              Enquire <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ABOUT ══ -->
+    <section id="about">
+      <div class="container">
+        <div class="about-inner">
+
+          <div class="about-left reveal reveal-left">
+            <div class="about-portrait-box" aria-hidden="true"></div>
+            <div class="about-badge-row">
+              <span class="badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                NASM Certified
+              </span>
+              <span class="badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                8+ Years
+              </span>
+              <span class="badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Budapest
+              </span>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <span class="eyebrow reveal">About Eszter</span>
+            <h2 class="section-title reveal delay-1">A Career Built on Structured Excellence</h2>
+            <p class="reveal delay-2">Eszter Molnár is a certified sports coach based in Budapest with over eight years of professional experience working across a diverse range of disciplines — from individual performance athletes to structured youth academies and senior club programmes.</p>
+            <p class="reveal delay-3">Her coaching philosophy is founded on three principles: systematic assessment, evidence-based methodology, and consistent accountability. Every athlete she works with receives a clearly defined programme, built around objective performance data and reviewed at regular intervals to ensure continued development.</p>
+            <p class="reveal delay-4">Eszter has collaborated with multiple affiliated clubs in the Greater Budapest area, contributing to the professional development of both coaching staff and athletes. She holds a degree in Sport and Exercise Science from Semmelweis University and holds several internationally recognised coaching certifications.</p>
+            <div class="qual-grid reveal delay-5">
+              <div class="qual-item">BSc Sport &amp; Exercise Science — Semmelweis University, Budapest</div>
+              <div class="qual-item">UEFA Licensed Coaching Certificate (Level B)</div>
+              <div class="qual-item">NASM Certified Performance Enhancement Specialist</div>
+              <div class="qual-item">First Aid &amp; Emergency Response Certified</div>
+              <div class="qual-item">Youth Athlete Development — Hungarian Olympic Committee</div>
+              <div class="qual-item">Member, Hungarian Sports Coaching Association</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-header-centered">
+          <span class="eyebrow reveal">Client Feedback</span>
+          <h2 class="section-title reveal delay-1">What Clients Say</h2>
+          <p class="section-sub reveal delay-2" style="color: rgba(255,255,255,0.45);">Formal assessments provided by athletes and club representatives following engagement with Eszter's coaching programmes.</p>
+        </div>
+        <div class="testimonials-grid">
+
+          <div class="testi-card reveal delay-1">
+            <div class="quote-mark">"</div>
+            <div class="testi-stars">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testi-body">"Engaging Eszter Molnár as performance coach for our senior squad was among the most productive decisions our club management made this season. Her structured approach to periodisation and individual athlete profiling produced measurable improvements across our squad within just three months. Her professionalism and analytical rigour set a standard rarely encountered at this level."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">TN</div>
+              <div>
+                <p class="testi-name">Tamás Nagyváry</p>
+                <p class="testi-role">Club Director, FC Budai Athletico</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card reveal delay-2">
+            <div class="quote-mark">"</div>
+            <div class="testi-stars">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testi-body">"I enrolled in Eszter's youth development programme for my daughter, and the results over the past year have been exceptional. Beyond the evident technical progression, what has impressed me most is the structured, respectful environment she maintains — one that challenges young athletes without undermining their confidence. Her communication with parents is thorough and genuinely reassuring."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">KV</div>
+              <div>
+                <p class="testi-name">Katalin Vásárhelyi</p>
+                <p class="testi-role">Parent, Youth Programme Participant</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CONTACT ══ -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-inner">
+
+          <div class="contact-info-col">
+            <span class="eyebrow reveal">Get in Touch</span>
+            <h2 class="section-title reveal delay-1">Start the Conversation</h2>
+            <p class="section-sub reveal delay-2">To enquire about availability, discuss coaching requirements, or schedule an initial consultation, please complete the form or use the contact details provided.</p>
+
+            <div class="contact-details">
+              <div class="contact-detail reveal delay-2">
+                <div class="detail-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.71 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 5.55 5.55l.96-.96a2 2 0 0 1 2.11-.45c.91.35 1.85.58 2.81.71A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <p class="detail-label">Phone</p>
+                  <p class="detail-value">+36 20 873 4512</p>
+                  <p class="detail-note">Available Monday–Friday, 09:00–18:00</p>
+                </div>
+              </div>
+
+              <div class="contact-detail reveal delay-3">
+                <div class="detail-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <p class="detail-label">Email</p>
+                  <p class="detail-value">eszter.molnar@coachbudapest.hu</p>
+                  <p class="detail-note">Response within one business day</p>
+                </div>
+              </div>
+
+              <div class="contact-detail reveal delay-4">
+                <div class="detail-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <p class="detail-label">Location</p>
+                  <p class="detail-value">Budapest, XIII. District</p>
+                  <p class="detail-note">Sessions held at affiliated facilities — details confirmed upon booking</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card reveal reveal-right">
+            <p class="form-title">Send an Enquiry</p>
+            <p class="form-subtitle">All fields marked <span style="color:var(--accent)">*</span> are required.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name <span class="req">*</span></label>
+                  <input type="text" id="firstName" name="firstName" placeholder="Your first name" autocomplete="given-name" />
+                  <span class="field-error" id="firstNameErr">Please enter your first name.</span>
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name <span class="req">*</span></label>
+                  <input type="text" id="lastName" name="lastName" placeholder="Your last name" autocomplete="family-name" />
+                  <span class="field-error" id="lastNameErr">Please enter your last name.</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+                <span class="field-error" id="emailErr">Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Area of Interest <span class="req">*</span></label>
+                <select id="subject" name="subject">
+                  <option value="">— Select a programme —</option>
+                  <option value="group">Group Training</option>
+                  <option value="performance">Performance Coaching</option>
+                  <option value="youth">Youth Sports Development</option>
+                  <option value="other">General Enquiry</option>
+                </select>
+                <span class="field-error" id="subjectErr">Please select an area of interest.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message <span class="req">*</span></label>
+                <textarea id="message" name="message" placeholder="Please describe your goals, current activity level, and any specific questions you may have."></textarea>
+                <span class="field-error" id="messageErr">Please enter your message (at least 20 characters).</span>
+              </div>
+
+              <button type="submit" class="form-submit">Send Enquiry</button>
+            </form>
+
+            <div class="form-success" id="formSuccess" role="alert">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p class="success-title">Enquiry Received</p>
+              <p class="success-sub">Thank you for reaching out. Eszter will respond to your enquiry within one business day.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <p class="footer-logo">Eszter Molnár <span>|</span> Sports Coach</p>
+          <p>Professional sports coaching for athletes and clubs across Budapest. Evidence-based. Results-driven.</p>
+        </div>
+
+        <div class="footer-links">
+          <p class="footer-links-title">Navigation</p>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div>
+          <p class="footer-links-title" style="margin-bottom: 0.85rem;">Follow Eszter</p>
+          <div class="social-links">
+            <!-- Instagram (@eszter.molnar.coach — fictitious) -->
+            <a href="https://www.instagram.com/eszter.molnar.coach" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <!-- LinkedIn (/in/eszter-molnar-coach — fictitious) -->
+            <a href="https://www.linkedin.com/in/eszter-molnar-coach" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Eszter Molnár. All rights reserved.</p>
+        <a href="mailto:eszter.molnar@coachbudapest.hu">eszter.molnar@coachbudapest.hu</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ══ HEADER SCROLL SHADOW ══
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    // ══ HAMBURGER MENU ══
+    const hamburger  = document.getElementById('hamburger');
+    const mobileNav  = document.getElementById('mobileNav');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileLinks.forEach(l => l.addEventListener('click', closeMenu));
+
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) closeMenu();
+    });
+
+    // ══ SCROLL REVEAL (IntersectionObserver) ══
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ══ ACTIVE NAV LINK ══
+    const sections  = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.desktop-nav a:not(.nav-cta)');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navAnchors.forEach(a => {
+            const active = a.getAttribute('href') === `#${id}`;
+            a.style.color = active ? 'var(--accent)' : '';
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -54% 0px' });
+
+    sections.forEach(s => navObserver.observe(s));
+
+    // ══ CONTACT FORM VALIDATION ══
+    const form         = document.getElementById('contactForm');
+    const formSuccess  = document.getElementById('formSuccess');
+
+    function setError(inputId, errId, show) {
+      const input = document.getElementById(inputId);
+      const err   = document.getElementById(errId);
+      if (show) {
+        input.classList.add('error');
+        err.classList.add('visible');
+      } else {
+        input.classList.remove('error');
+        err.classList.remove('visible');
+      }
+    }
+
+    function validateEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+    }
+
+    // Inline validation on blur
+    document.getElementById('firstName').addEventListener('blur', function() {
+      setError('firstName', 'firstNameErr', !this.value.trim());
+    });
+    document.getElementById('lastName').addEventListener('blur', function() {
+      setError('lastName', 'lastNameErr', !this.value.trim());
+    });
+    document.getElementById('email').addEventListener('blur', function() {
+      setError('email', 'emailErr', !validateEmail(this.value));
+    });
+    document.getElementById('subject').addEventListener('change', function() {
+      setError('subject', 'subjectErr', !this.value);
+    });
+    document.getElementById('message').addEventListener('blur', function() {
+      setError('message', 'messageErr', this.value.trim().length < 20);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const firstName = document.getElementById('firstName').value;
+      const lastName  = document.getElementById('lastName').value;
+      const email     = document.getElementById('email').value;
+      const subject   = document.getElementById('subject').value;
+      const message   = document.getElementById('message').value;
+
+      let valid = true;
+
+      if (!firstName.trim())            { setError('firstName', 'firstNameErr', true); valid = false; }
+      else                              { setError('firstName', 'firstNameErr', false); }
+
+      if (!lastName.trim())             { setError('lastName', 'lastNameErr', true); valid = false; }
+      else                              { setError('lastName', 'lastNameErr', false); }
+
+      if (!validateEmail(email))        { setError('email', 'emailErr', true); valid = false; }
+      else                              { setError('email', 'emailErr', false); }
+
+      if (!subject)                     { setError('subject', 'subjectErr', true); valid = false; }
+      else                              { setError('subject', 'subjectErr', false); }
+
+      if (message.trim().length < 20)   { setError('message', 'messageErr', true); valid = false; }
+      else                              { setError('message', 'messageErr', false); }
+
+      if (!valid) return;
+
+      // Success state (no backend — front-end only)
+      form.style.display = 'none';
+      formSuccess.classList.add('visible');
+    });
+  </script>
+
+</body>
+</html>
